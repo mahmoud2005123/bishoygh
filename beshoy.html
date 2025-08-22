@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيشوي غطاس - Beshoy Ghattas | خبير عقاري معتمد - مارينا بورتوجولف</title>
+    <meta name="description" content="خبير عقاري معتمد متخصص في مارينا بورتوجولف. أكثر من 10 سنوات خبرة في التسويق العقاري وإدارة الوحدات الفاخرة">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #475569 75%, #64748b 100%);
+            --accent-gradient: linear-gradient(135deg, #c9b037 0%, #dac24b 25%, #f4d03f 50%, #f7dc6f 75%, #f9e79f 100%);
+            --secondary-gradient: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+            --tertiary-gradient: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #c084fc 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 16px 64px rgba(0, 0, 0, 0.15);
+            --shadow-strong: 0 32px 80px rgba(0, 0, 0, 0.25);
+            --shadow-gold: 0 16px 40px rgba(201, 176, 55, 0.3);
+            --shadow-neon: 0 0 40px rgba(59, 130, 246, 0.4);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Tajawal', sans-serif;
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            line-height: 1.7;
+            position: relative;
+            overflow-x: hidden;
+            color: var(--text-primary);
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 15% 25%, rgba(201, 176, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 75%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.06) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm25 2c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -2;
+            animation: backgroundFloat 30s ease-in-out infinite;
+        }
+        
+        @keyframes backgroundFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-30px) rotate(2deg); opacity: 0.8; }
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .glass-morphism {
+            background: var(--glass-bg);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-morphism::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-gradient);
+            transition: left 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .glass-morphism:hover::before {
+            left: 100%;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.1));
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .profile-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(50px);
+            -webkit-backdrop-filter: blur(50px);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 40px;
+            box-shadow: var(--shadow-medium), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 1.2s ease-out;
+        }
+        
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: var(--accent-gradient);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; transform: scaleX(1); }
+            50% { opacity: 0.7; transform: scaleX(0.95); }
+        }
+        
+        .profile-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: var(--shadow-strong), var(--shadow-neon), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .profile-image-container {
+            position: relative;
+            display: inline-block;
+            padding: 8px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-8px) rotate(1deg); }
+            50% { transform: translateY(-5px) rotate(0deg); }
+            75% { transform: translateY(-12px) rotate(-1deg); }
+        }
+        
+        .profile-image {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3), var(--shadow-gold);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-image-container:hover .profile-image {
+            transform: scale(1.1);
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.4), 0 30px 60px rgba(201, 176, 55, 0.5);
+        }
+        
+        .badge {
+            background: var(--accent-gradient);
+            color: #0f172a;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-gold);
+            animation: bounceIn 1s ease-out 0.3s both;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 2px solid rgba(201, 176, 55, 0.3);
+        }
+        
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.1); }
+            70% { transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .name-title {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            font-size: 4.5rem;
+            font-family: 'Playfair Display', 'Tajawal', serif;
+            text-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+            letter-spacing: -3px;
+            line-height: 1;
+            margin-bottom: 1rem;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { 
+                text-shadow: 4px 4px 12px rgba(0,0,0,0.3), 0 0 30px rgba(201, 176, 55, 0.3); 
+                filter: brightness(1);
+            }
+            to { 
+                text-shadow: 4px 4px 12px rgba(0,0,0,0.3), 0 0 50px rgba(201, 176, 55, 0.6); 
+                filter: brightness(1.1);
+            }
+        }
+        
+        .english-name {
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            font-size: 2.2rem;
+            font-family: 'Playfair Display', serif;
+            opacity: 0.9;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        
+        .job-title {
+            background: var(--tertiary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            font-size: 1.8rem;
+            position: relative;
+            display: inline-block;
+            letter-spacing: -0.5px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+        
+        .job-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 120px;
+            height: 6px;
+            background: var(--accent-gradient);
+            border-radius: 3px;
+            box-shadow: var(--shadow-gold);
+            animation: expandWidth 1.5s ease-out 1.5s both;
+        }
+        
+        @keyframes expandWidth {
+            from { width: 0; opacity: 0; }
+            to { width: 120px; opacity: 1; }
+        }
+        
+        .description-text {
+            line-height: 2.2;
+            text-align: justify;
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            position: relative;
+            padding: 3rem;
+            background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-right: 6px solid #3b82f6;
+            box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,0.05);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            animation: fadeInUp 1s ease-out 1.2s both;
+            transition: all 0.5s ease;
+            font-weight: 400;
+        }
+        
+        .description-text:hover {
+            transform: translateX(-10px);
+            border-right-width: 10px;
+            box-shadow: var(--shadow-medium), 0 0 40px rgba(59, 130, 246, 0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+            background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+        }
+        
+        .description-text::before {
+            content: '"';
+            position: absolute;
+            top: -25px;
+            right: 40px;
+            font-size: 8rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Playfair Display', serif;
+            opacity: 0.2;
+            line-height: 1;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .social-link {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft), var(--shadow-gold);
+            border: 3px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--tertiary-gradient);
+            opacity: 0;
+            transition: opacity 0.6s;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-15px) scale(1.3) rotate(10deg);
+            box-shadow: var(--shadow-strong), 0 20px 50px rgba(201, 176, 55, 0.5);
+        }
+        
+        .social-link:hover::before {
+            opacity: 1;
+        }
+        
+        .social-link i {
+            font-size: 2rem;
+            color: #0f172a;
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s;
+        }
+        
+        .social-link:hover i {
+            transform: scale(1.2);
+            color: #ffffff;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin: 8rem 0 5rem;
+            position: relative;
+        }
+        
+        .section-title {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            font-size: 4rem;
+            font-family: 'Playfair Display', 'Tajawal', serif;
+            text-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: slideInUp 1s ease-out both;
+        }
+        
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .marina-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3rem;
+            margin-bottom: 8rem;
+        }
+        
+        .marina-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border-radius: 40px;
+            box-shadow: var(--shadow-medium);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            position: relative;
+            text-decoration: none;
+            color: inherit;
+            animation: slideInUp 1s ease-out both;
+        }
+        
+        .marina-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--accent-gradient);
+            transform: scaleX(0);
+            transition: transform 0.8s;
+        }
+        
+        .marina-card:hover {
+            transform: translateY(-30px) scale(1.05);
+            box-shadow: var(--shadow-strong), var(--shadow-neon);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .marina-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .marina-card-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: transform 0.8s;
+            position: relative;
+        }
+        
+        .marina-card:hover .marina-card-image {
+            transform: scale(1.2);
+        }
+        
+        .marina-card-content {
+            padding: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .marina-card-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', 'Tajawal', serif;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .marina-card-description {
+            color: var(--text-secondary);
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+        
+        .marina-card-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .marina-card-button {
+            background: var(--accent-gradient);
+            color: #0f172a;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-gold);
+        }
+        
+        .marina-card-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 40px rgba(201, 176, 55, 0.4);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin: 6rem 0 8rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border-radius: 32px;
+            box-shadow: var(--shadow-medium);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.6s;
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 1s ease-out both;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.6s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: var(--shadow-strong), var(--shadow-gold);
+        }
+        
+        .stat-card:hover::before {
+            opacity: 0.05;
+        }
+        
+        .stat-number {
+            font-size: 5rem;
+            font-weight: 900;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.3);
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+            animation: countUp 2s ease-out both;
+        }
+        
+        @keyframes countUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px) scale(0.5);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .cta-section {
+            background: linear-gradient(145deg, rgba(30, 58, 138, 0.9), rgba(59, 130, 246, 0.8));
+            backdrop-filter: blur(50px);
+            -webkit-backdrop-filter: blur(50px);
+            border-radius: 50px;
+            box-shadow: var(--shadow-strong);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            margin: 6rem 0;
+            animation: slideInUp 1s ease-out both;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            animation: rotate 40s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .cta-content {
+            padding: 5rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cta-title {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            font-family: 'Playfair Display', 'Tajawal', serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .cta-description {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .cta-button {
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 1.5rem 3rem;
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 1.3rem;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: var(--shadow-strong), var(--shadow-gold);
+            letter-spacing: -0.5px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            transition: left 1s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-10px) scale(1.15);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 25px 50px rgba(201, 176, 55, 0.6);
+            color: #ffffff;
+            background: var(--tertiary-gradient);
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            padding: 4rem 0;
+            margin-top: 8rem;
+            position: relative;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--accent-gradient);
+        }
+        
+        .footer-content {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .name-title {
+                font-size: 3.5rem;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .profile-card {
+                padding: 2rem;
+                border-radius: 32px;
+            }
+            
+            .profile-image-container {
+                margin-bottom: 2rem;
+            }
+            
+            .profile-image {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .name-title {
+                font-size: 2.8rem;
+                text-align: center;
+            }
+            
+            .english-name {
+                font-size: 1.8rem;
+                text-align: center;
+            }
+            
+            .job-title {
+                font-size: 1.5rem;
+                text-align: center;
+            }
+            
+            .description-text {
+                font-size: 1.1rem;
+                padding: 2rem;
+                text-align: right;
+            }
+            
+            .social-links {
+                justify-content: center;
+                gap: 1.5rem;
+            }
+            
+            .social-link {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .marina-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .marina-card-content {
+                padding: 2rem;
+            }
+            
+            .marina-card-title {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .stat-card {
+                padding: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 4rem;
+            }
+            
+            .cta-content {
+                padding: 3rem 2rem;
+            }
+            
+            .cta-title {
+                font-size: 2.5rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .cta-description {
+                font-size: 1.3rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            
+            .cta-button {
+                padding: 1.2rem 2.5rem;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-image {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .name-title {
+                font-size: 2.2rem;
+            }
+            
+            .english-name {
+                font-size: 1.5rem;
+            }
+            
+            .description-text {
+                font-size: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .marina-card-content {
+                padding: 1.5rem;
+            }
+            
+            .stat-card {
+                padding: 1.5rem;
+            }
+            
+            .cta-content {
+                padding: 2rem 1rem;
+            }
+        }
+        
+        /* Animation delays */
+        .profile-card { animation-delay: 0.2s; }
+        .marina-card:nth-child(1) { animation-delay: 0.4s; }
+        .marina-card:nth-child(2) { animation-delay: 0.6s; }
+        .stat-card:nth-child(1) { animation-delay: 0.8s; }
+        .stat-card:nth-child(2) { animation-delay: 1s; }
+        .stat-card:nth-child(3) { animation-delay: 1.2s; }
+        .cta-section { animation-delay: 1.4s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="profile-card glass-morphism p-16">
+                <div class="flex flex-col lg:flex-row items-center gap-16">
+                    <div class="w-full lg:w-1/3 flex justify-center">
+                        <div class="profile-image-container">
+                            <img src="profile.jpg" alt="صورة شخصية لبيشوي غطاس خبير عقاري معتمد" class="profile-image">
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-2/3">
+                        <div class="badge">
+                            <i class="fas fa-certificate"></i>
+                            خبير عقاري معتمد
+                        </div>
+                        <h1 class="name-title">بيشوي غطاس</h1>
+                        <h2 class="english-name">Beshoy Ghattas</h2>
+                        <h3 class="job-title">
+                            <i class="fas fa-building ml-3"></i>
+                            مالك ووكيل عقاري متخصص
+                        </h3>
+                        
+                        <div class="description-text">
+                            مرحبًا بكم في عالم الاستثمار العقاري الراقي مع بيشوي غطاس، الخبير العقاري المتميز بخبرة تمتد لأكثر من عقد كامل في مجال العقارات الفاخرة والتسويق العقاري المتطور. أتخصص في تقديم حلول عقارية متكاملة ومبتكرة تضمن لعملائي الكرام تجربة استثنائية للعثور على وحداتهم السكنية والاستثمارية المثالية في مارينا بورتوجولف، الوجهة الفاخرة التي تجمع بين الرفاهية المطلقة والإطلالات الساحرة على المياه الفيروزية. سواء كنتم تبحثون عن شاليه فخم بتصميم معماري عصري، فيلا راقية بمواصفات عالمية، أو وحدة استثمارية ذات عائد مضمون، فإنني أقدم استشارات مخصصة ومدروسة تلبي تطلعاتكم بأعلى معايير الجودة والاحترافية والشفافية الكاملة.
+                        </div>
+                        
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="واتساب">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="لينكدإن">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="بريد إلكتروني">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="انستغرام">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Marina Properties Section -->
+        <section class="section-header">
+            <h2 class="section-title">
+                <i class="fas fa-anchor ml-4"></i>
+                المشاريع الفاخرة المتاحة
+            </h2>
+            <p class="section-subtitle">اكتشف أرقى الوحدات الفاخرة في أجمل المواقع الساحلية مع إطلالات استثنائية وتصميمات معمارية عالمية</p>
+        </section>
+        
+        <div class="marina-grid">
+            <!-- Porto Golf Marina -->
+            <a href="portogolf.html" class="marina-card">
+                <img src="portogolf.png" 
+                     alt="مارينا بورتوجولف مع مناظر للقوارب الفاخرة والشاليهات الحديثة" 
+                     class="marina-card-image">
+                <div class="marina-card-content">
+                    <h3 class="marina-card-title">
+                        <i class="fas fa-golf-ball"></i>
+                        بورتوجولف مارينا
+                    </h3>
+                    <p class="marina-card-description">
+                        شاليهات وفيلات فاخرة بتصميمات معمارية عالمية في بيئة ساحلية خلابة مع مرافق ترفيهية متكاملة وملاعب جولف احترافية
+                    </p>
+                    <div class="marina-card-action">
+                        <div class="marina-card-button">
+                            <span>استكشف الوحدات</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </div>
+                        <div class="text-amber-400 font-bold text-lg">
+                            <i class="fas fa-star ml-2"></i>
+                            مشروع متميز
+                        </div>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Marina -->
+            <a href="marina.html" class="marina-card">
+                <img src="marina.jpg" 
+                     alt="مارينا مع مناظر للوحدات السكنية الفاخرة على المياه" 
+                     class="marina-card-image">
+                <div class="marina-card-content">
+                    <h3 class="marina-card-title">
+                        <i class="fas fa-water"></i>
+                        مارينا الساحل
+                    </h3>
+                    <p class="marina-card-description">
+                        وحدات سكنية واستثمارية فريدة تطل مباشرة على المارينا مع تصميمات داخلية راقية ومرافق خدمية متطورة
+                    </p>
+                    <div class="marina-card-action">
+                        <div class="marina-card-button">
+                            <span>استكشف الوحدات</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </div>
+                        <div class="text-blue-400 font-bold text-lg">
+                            <i class="fas fa-gem ml-2"></i>
+                            إطلالات مباشرة
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <!-- Statistics Section -->
+        <div class="stats-grid">
+            <div class="stat-card glass-morphism">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">
+                    <i class="fas fa-home"></i>
+                    وحدة فاخرة متاحة
+                </div>
+            </div>
+            <div class="stat-card glass-morphism">
+                <div class="stat-number">12+</div>
+                <div class="stat-label">
+                    <i class="fas fa-award"></i>
+                    سنوات من التميز
+                </div>
+            </div>
+            <div class="stat-card glass-morphism">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">
+                    <i class="fas fa-heart"></i>
+                    رضا العملاء
+                </div>
+            </div>
+        </div>
+        
+        <!-- Call to Action Section -->
+        <section class="cta-section">
+            <div class="cta-content">
+                <h3 class="cta-title">
+                    <i class="fas fa-phone-alt"></i>
+                    ابدأ رحلتك العقارية معنا اليوم
+                </h3>
+                <p class="cta-description">
+                    احجز استشارة مجانية واكتشف أفضل الفرص الاستثمارية المتاحة في مارينا بورتوجولف مع خبرة أكثر من 12 عامًا في السوق العقاري
+                </p>
+                <div class="cta-buttons">
+                    <a href="https://wa.me/+201234567890" class="cta-button">
+                        <i class="fab fa-whatsapp"></i>
+                        واتساب مباشر
+                    </a>
+                    <a href="tel:+201234567890" class="cta-button">
+                        <i class="fas fa-phone"></i>
+                        اتصال فوري
+                    </a>
+                    <a href="mailto:info@beshoy-ghattas.com" class="cta-button">
+                        <i class="fas fa-envelope"></i>
+                        بريد إلكتروني
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>
+                    <i class="fas fa-copyright ml-2"></i>
+                    &copy; 2024 بيشوي غطاس - Beshoy Ghattas | خبير عقاري معتمد متخصص في مارينا بورتوجولف. جميع الحقوق محفوظة.
+                </p>
+                <p class="mt-4 text-lg opacity-80">
+                    <i class="fas fa-shield-alt ml-2"></i>
+                    خدمات عقارية احترافية بأعلى معايير الجودة والشفافية
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Advanced Intersection Observer for animations
+        const observerOptions = {
+            threshold: [0.1, 0.3, 0.7],
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0) scale(1)';
+                    entry.target.classList.add('animate-in');
+                    
+                    // Add stagger effect for multiple elements
+                    const siblings = Array.from(entry.target.parentNode.children);
+                    const index = siblings.indexOf(entry.target);
+                    entry.target.style.animationDelay = `${index * 0.1}s`;
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.glass-morphism, .marina-card, .stat-card, .cta-section').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Enhanced parallax effect
+        let ticking = false;
+
+        function updateParallax() {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            const parallaxElements = document.querySelectorAll('.profile-card, .cta-section');
+            
+            parallaxElements.forEach(el => {
+                el.style.transform = `translateY(${rate * 0.1}px)`;
+            });
+            
+            ticking = false;
+        }
+
+        function requestParallaxTick() {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', requestParallaxTick);
+
+        // Counter animation for statistics
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent.replace(/\D/g, ''));
+                const suffix = counter.textContent.replace(/\d/g, '');
+                let current = 0;
+                const increment = target / 100;
+                const duration = 2000;
+                const stepTime = duration / 100;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    counter.textContent = Math.floor(current) + suffix;
+                }, stepTime);
+            });
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        const statsSection = document.querySelector('.stats-grid');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Enhanced hover effects
+        document.querySelectorAll('.marina-card, .stat-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-30px) scale(1.05)';
+                this.style.zIndex = '10';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.zIndex = '1';
+            });
+        });
+
+        // Progressive enhancement for loading
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+            
+            // Trigger initial animations
+            setTimeout(() => {
+                document.querySelectorAll('.profile-card').forEach(el => {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                });
+            }, 200);
+        });
+
+        // Smooth page transitions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add loading state
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Enhanced touch support for mobile
+        if ('ontouchstart' in window) {
+            document.querySelectorAll('.social-link, .cta-button, .marina-card-button').forEach(element => {
+                element.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                
+                element.addEventListener('touchend', function() {
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+        }
+
+        // Performance optimization
+        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (mediaQuery.matches) {
+            document.querySelectorAll('*').forEach(el => {
+                el.style.animationDuration = '0.01ms';
+                el.style.animationIterationCount = '1';
+                el.style.transitionDuration = '0.01ms';
+            });
+        }
+    </script>
+</body>
+</html>

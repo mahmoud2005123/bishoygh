@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بورتوجولف مارينا - بيشوي غطاس</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/70a71577-dae8-40a7-b544-b5734bfd8f89.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 6rem 1rem;
+            text-align: center;
+        }
+
+        .image-gallery {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            height: 280px;
+            background: #f9fafb;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .gallery-image.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .gallery-image:not(.active) {
+            opacity: 0;
+            transform: scale(1.05);
+        }
+
+        .gallery-nav {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .gallery-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .gallery-dot.active {
+            background: #3b82f6;
+            transform: scale(1.3);
+        }
+
+        .gallery-dot:hover {
+            background: #60a5fa;
+        }
+
+        .gallery-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            font-size: 1.5rem;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background 0.3s ease, transform 0.2s ease;
+            user-select: none;
+            z-index: 10;
+        }
+
+        .gallery-arrow:hover {
+            background: rgba(0, 0, 0, 0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .gallery-arrow.prev {
+            left: 1rem;
+        }
+
+        .gallery-arrow.next {
+            right: 1rem;
+        }
+
+        .image-counter {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            z-index: 10;
+        }
+
+        .gallery-indicator {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            background: #10b981;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            z-index: 10;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), transparent);
+            z-index: 5;
+        }
+
+        .unit-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 480px;
+            width: 90%;
+            position: relative;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #374151;
+            transition: color 0.2s ease;
+        }
+
+        .close-modal:hover {
+            color: #ef4444;
+        }
+
+        .feature-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #10b981;
+            flex-shrink: 0;
+        }
+
+        input, textarea {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 4rem 1rem;
+            }
+
+            .image-gallery {
+                height: 200px;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-section p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-lg shadow-lg fixed w-full z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="beshoy.html" class="text-blue-600 hover:text-blue-800 font-bold text-lg transition-colors duration-200">
+                    ← العودة للصفحة الرئيسية
+                </a>
+                <h1 class="text-2xl font-bold text-gray-800">بورتوجولف مارينا</h1>
+                <div class="text-sm text-gray-600">بيشوي غطاس - مالك ووكيل عقاري</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container mx-auto px-4">
+            <h1 class="text-5xl font-bold mb-6 leading-tight">بورتوجولف مارينا</h1>
+            <p class="text-xl mb-8 max-w-3xl mx-auto leading-relaxed">
+                اكتشف شاليهات واستوديوهات فاخرة في قلب الساحل الشمالي.<br>
+                إطلالات خلابة، تصميمات عصرية، وتشطيبات عالية الجودة.<br>
+                موقع استراتيجي مع خدمات متكاملة: شاطئ خاص، مسابح، ملاعب جولف، مطاعم، وأمان على مدار الساعة.
+            </p>
+            <div class="flex flex-wrap justify-center gap-6 text-lg">
+                <div class="bg-white/20 backdrop-blur-lg px-6 py-3 rounded-full">
+                    <span class="font-bold">+20</span> يونيت متاح
+                </div>
+                <div class="bg-white/20 backdrop-blur-lg px-6 py-3 rounded-full">
+                    <span class="font-bold">30-120</span> م² المساحة
+                </div>
+                <div class="bg-white/20 backdrop-blur-lg px-6 py-3 rounded-full">
+                    <span class="font-bold">1-3</span> غرف نوم
+                </div>
+            </div>
+            <button class="action-btn text-white px-8 py-3 rounded-lg mt-8 font-bold text-lg" onclick="openAddUnitModal()">
+                إضافة يونيت جديد
+            </button>
+        </div>
+    </section>
+
+    <!-- Units Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">الوحدات المتاحة</h2>
+            <div id="unitsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Units will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Unit Details -->
+    <div id="unitModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeUnitModal()">&times;</span>
+            <h2 id="modalTitle" class="text-2xl font-bold mb-6 text-gray-800">يونيت</h2>
+            <p class="text-gray-600 mb-6">يرجى ملء النموذج أدناه للحصول على معلومات مفصلة عن الوحدة.</p>
+            <form id="unitForm" class="space-y-4">
+                <input type="text" placeholder="الاسم" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <input type="email" placeholder="البريد الإلكتروني" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <input type="tel" placeholder="رقم الهاتف" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <textarea placeholder="رسالتك" class="w-full p-3 border rounded-lg text-gray-700" rows="4"></textarea>
+                <button type="submit" class="action-btn text-white px-6 py-3 rounded-lg w-full font-bold">
+                    إرسال الطلب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Adding New Unit -->
+    <div id="addUnitModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAddUnitModal()">&times;</span>
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">إضافة يونيت جديد</h2>
+            <form id="addUnitForm" class="space-y-4">
+                <input type="text" id="unitNumber" placeholder="رقم اليونيت (مثال: 303)" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <input type="number" id="unitArea" placeholder="المساحة (م²)" class="w-full p-3 border rounded-lg text-gray-700" required min="1">
+                <input type="number" id="unitBedrooms" placeholder="عدد غرف النوم" class="w-full p-3 border rounded-lg text-gray-700" required min="1">
+                <textarea id="unitDescription" placeholder="وصف اليونيت" class="w-full p-3 border rounded-lg text-gray-700" rows="4" required></textarea>
+                <input type="text" id="unitFeatures" placeholder="المميزات (مفصولة بفواصل)" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <input type="file" id="unitImages" accept="image/*" multiple class="w-full p-3 border rounded-lg text-gray-700" required>
+                <p class="text-sm text-gray-600">يمكنك رفع حتى 20 صورة</p>
+                <input type="password" id="unitPassword" placeholder="كلمة المرور" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <button type="submit" class="action-btn text-white px-6 py-3 rounded-lg w-full font-bold">
+                    إضافة اليونيت
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Deleting Unit -->
+    <div id="deleteUnitModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeDeleteUnitModal()">&times;</span>
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">حذف يونيت</h2>
+            <p class="text-gray-600 mb-6">أدخل كلمة المرور لتأكيد حذف اليونيت.</p>
+            <form id="deleteUnitForm" class="space-y-4">
+                <input type="password" id="deleteUnitPassword" placeholder="كلمة المرور" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <input type="hidden" id="deleteUnitId">
+                <button type="submit" class="delete-btn text-white px-6 py-3 rounded-lg w-full font-bold">
+                    تأكيد الحذف
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let unitCounter = 2;
+        let galleries = {};
+
+        // Default units to initialize in localStorage if not present
+        const defaultUnits = {
+            unit1: {
+                number: "101",
+                area: "120",
+                bedrooms: "2",
+                description: "شاليه بمساحة 120 م²، 2 غرف نوم",
+                features: [
+                    "3 غرف نوم رئيسية",
+                    "مطبخ مفتوح مع جزيرة",
+                    "شرفة واسعة تطل على المارينا",
+                    "مرسى لليخت الخاص"
+                ],
+                images: [
+                    "1-13/1.jpg",
+                    "1-13/2.jpg",
+                    "1-13/3.jpg",
+                    "1-13/4.jpg",
+                    "1-13/5.jpg",
+                    "1-13/6.jpg",
+                    "1-13/7.jpg",
+                    "1-13/8.jpg",
+                    "1-13/9.jpg",
+                    "1-13/10.jpg",
+                    "1-13/11.jpg",
+                    "1-13/IMG-20250818-WA0054.jpg"
+                ]
+            },
+            unit2: {
+                number: "202",
+                area: "180",
+                bedrooms: "2",
+                description: "شاليه بمساحة 180 م²، 2 غرف نوم، مع شرفة واسعة",
+                features: [
+                    "2 غرف نوم رئيسية",
+                    "مطبخ مجهز بالكامل",
+                    "شرفة 40 م² مع إطلالة بانورامية",
+                    "أثاث خشبي فاخر"
+                ],
+                images: [
+                    "5.jpg",
+                    "6.jpg",
+                    "7.jpg"
+                ]
+            }
+        };
+
+        // Initialize localStorage with default units if empty
+        function initializeDefaultUnits() {
+            const storedUnits = localStorage.getItem('units') ? JSON.parse(localStorage.getItem('units')) : {};
+            if (Object.keys(storedUnits).length === 0) {
+                localStorage.setItem('units', JSON.stringify(defaultUnits));
+            }
+        }
+
+        // Load units from localStorage on page load
+        function loadUnitsFromStorage() {
+            const storedUnits = localStorage.getItem('units') ? JSON.parse(localStorage.getItem('units')) : {};
+            unitCounter = Math.max(unitCounter, Math.max(...Object.keys(storedUnits).map(id => parseInt(id.replace('unit', ''))) || [2]));
+            galleries = {};
+            document.getElementById('unitsContainer').innerHTML = ''; // Clear existing units
+            Object.keys(storedUnits).forEach(unitId => {
+                const unit = storedUnits[unitId];
+                galleries[unitId] = { current: 0, total: unit.images.length };
+                addUnitToDOM(unitId, unit);
+            });
+        }
+
+        // Save units to localStorage
+        function saveUnitsToStorage(unitId, unitData) {
+            const storedUnits = localStorage.getItem('units') ? JSON.parse(localStorage.getItem('units')) : {};
+            if (unitData) {
+                storedUnits[unitId] = unitData;
+            } else {
+                delete storedUnits[unitId];
+            }
+            localStorage.setItem('units', JSON.stringify(storedUnits));
+        }
+
+        function updateGallery(unit) {
+            const gallery = document.querySelector(`.image-gallery[data-unit="${unit}"]`);
+            if (!gallery) return;
+
+            const images = gallery.querySelectorAll('.gallery-image');
+            const dots = gallery.querySelectorAll('.gallery-dot');
+            const counter = gallery.querySelector('.image-counter');
+
+            images.forEach((img, index) => {
+                img.classList.toggle('active', index === galleries[unit].current);
+            });
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === galleries[unit].current);
+            });
+
+            counter.textContent = `${galleries[unit].current + 1}/${galleries[unit].total}`;
+        }
+
+        function changeImage(unit, direction) {
+            if (!galleries[unit]) return;
+            galleries[unit].current = (galleries[unit].current + direction + galleries[unit].total) % galleries[unit].total;
+            updateGallery(unit);
+        }
+
+        function goToImage(unit, index) {
+            if (!galleries[unit] || index < 0 || index >= galleries[unit].total) return;
+            galleries[unit].current = index;
+            updateGallery(unit);
+        }
+
+        function initializeGalleryNav(unit, totalImages) {
+            const gallery = document.querySelector(`.image-gallery[data-unit="${unit}"] .gallery-nav`);
+            if (!gallery) return;
+            gallery.innerHTML = '';
+            for (let i = 0; i < totalImages; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('gallery-dot');
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToImage(unit, i));
+                dot.setAttribute('aria-label', `الصورة ${i + 1}`);
+                gallery.appendChild(dot);
+            }
+        }
+
+        function addUnitToDOM(unitId, unit) {
+            const unitsContainer = document.getElementById('unitsContainer');
+            const unitCard = document.createElement('div');
+            unitCard.classList.add('unit-card');
+            unitCard.setAttribute('data-unit', unitId);
+            unitCard.innerHTML = `
+                <div class="relative image-gallery" data-unit="${unitId}">
+                    <div class="image-counter">1/${unit.images.length}</div>
+                    <div class="gallery-indicator">متاح</div>
+                    <div class="gallery-overlay"></div>
+                    ${unit.images.map((url, index) => `
+                        <img src="${url}" alt="صورة ${index + 1} - يونيت ${unit.number}" class="gallery-image ${index === 0 ? 'active' : ''}" onerror="this.src='https://via.placeholder.com/400x200/3b82f6/ffffff?text=صورة+${index + 1}'">
+                    `).join('')}
+                    <button class="gallery-arrow prev" onclick="changeImage('${unitId}', -1)" aria-label="الصورة السابقة">‹</button>
+                    <button class="gallery-arrow next" onclick="changeImage('${unitId}', 1)" aria-label="الصورة التالية">›</button>
+                    <div class="gallery-nav"></div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">يونيت ${unit.number}</h3>
+                    <p class="text-gray-600 mb-4">${unit.description}</p>
+                    <div class="space-y-2 mb-6">
+                        ${unit.features.map(feature => `
+                            <div class="flex items-center">
+                                <svg class="feature-icon ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span>${feature}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="flex gap-4">
+                        <button class="action-btn text-white px-6 py-3 rounded-lg flex-1 font-bold" onclick="openUnitModal('${unitId}')">
+                            طلب معلومات مفصلة
+                        </button>
+                        <button class="delete-btn text-white px-6 py-3 rounded-lg flex-1 font-bold" onclick="openDeleteUnitModal('${unitId}')">
+                            حذف اليونيت
+                        </button>
+                    </div>
+                </div>
+            `;
+            unitsContainer.appendChild(unitCard);
+            initializeGalleryNav(unitId, unit.images.length);
+            updateGallery(unitId);
+        }
+
+        function openUnitModal(unit) {
+            const modal = document.getElementById('unitModal');
+            const title = document.getElementById('modalTitle');
+            const storedUnits = localStorage.getItem('units') ? JSON.parse(localStorage.getItem('units')) : {};
+            const unitNumber = storedUnits[unit]?.number || unit.replace('unit', '');
+            title.textContent = `يونيت ${unitNumber}`;
+            modal.style.display = 'flex';
+            modal.querySelector('input').focus();
+        }
+
+        function closeUnitModal() {
+            document.getElementById('unitModal').style.display = 'none';
+        }
+
+        function openAddUnitModal() {
+            document.getElementById('addUnitForm').reset();
+            document.getElementById('addUnitModal').style.display = 'flex';
+            document.getElementById('unitNumber').focus();
+        }
+
+        function closeAddUnitModal() {
+            document.getElementById('addUnitModal').style.display = 'none';
+        }
+
+        function openDeleteUnitModal(unit) {
+            const storedUnits = localStorage.getItem('units') ? JSON.parse(localStorage.getItem('units')) : {};
+            const unitNumber = storedUnits[unit]?.number || unit.replace('unit', '');
+            if (confirm(`هل أنت متأكد من حذف يونيت ${unitNumber}؟`)) {
+                document.getElementById('deleteUnitId').value = unit;
+                document.getElementById('deleteUnitForm').reset();
+                document.getElementById('deleteUnitModal').style.display = 'flex';
+                document.getElementById('deleteUnitPassword').focus();
+            }
+        }
+
+        function closeDeleteUnitModal() {
+            document.getElementById('deleteUnitModal').style.display = 'none';
+        }
+
+        document.getElementById('addUnitForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('unitPassword').value;
+            if (password !== '2210') {
+                alert('كلمة المرور غير صحيحة. يرجى إدخال كلمة المرور الصحيحة.');
+                return;
+            }
+
+            const unitNumber = document.getElementById('unitNumber').value;
+            const storedUnits = localStorage.getItem('units') ? JSON.parse(localStorage.getItem('units')) : {};
+            if (Object.values(storedUnits).some(unit => unit.number === unitNumber)) {
+                alert('رقم الوحدة موجود بالفعل. يرجى اختيار رقم آخر.');
+                return;
+            }
+
+            const unitArea = document.getElementById('unitArea').value;
+            const unitBedrooms = document.getElementById('unitBedrooms').value;
+            const unitDescription = document.getElementById('unitDescription').value;
+            const unitFeatures = document.getElementById('unitFeatures').value.split(',').map(f => f.trim()).filter(f => f);
+            const unitImages = document.getElementById('unitImages').files;
+
+            if (unitImages.length > 20) {
+                alert('يرجى رفع 20 صورة كحد أقصى.');
+                return;
+            }
+
+            if (unitImages.length === 0) {
+                alert('يرجى رفع صورة واحدة على الأقل.');
+                return;
+            }
+
+            const imagePromises = Array.from(unitImages).slice(0, 20).map(file => {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            });
+
+            Promise.all(imagePromises).then(imageDataUrls => {
+                unitCounter++;
+                const unitId = `unit${unitCounter}`;
+                galleries[unitId] = { current: 0, total: imageDataUrls.length };
+
+                const unitData = {
+                    number: unitNumber,
+                    area: unitArea,
+                    bedrooms: unitBedrooms,
+                    description: unitDescription,
+                    features: unitFeatures,
+                    images: imageDataUrls
+                };
+
+                saveUnitsToStorage(unitId, unitData);
+                addUnitToDOM(unitId, unitData);
+                closeAddUnitModal();
+                alert('تم إضافة اليونيت بنجاح!');
+            }).catch(error => {
+                console.error('Error reading images:', error);
+                alert('حدث خطأ أثناء رفع الصور. يرجى المحاولة مرة أخرى.');
+            });
+        });
+
+        document.getElementById('unitForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('تم إرسال النموذج بنجاح!');
+            closeUnitModal();
+        });
+
+        document.getElementById('deleteUnitForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('deleteUnitPassword').value;
+            if (password !== '2210') {
+                alert('كلمة المرور غير صحيحة. يرجى إدخال كلمة المرور الصحيحة.');
+                return;
+            }
+
+            const unitId = document.getElementById('deleteUnitId').value;
+            const unitCard = document.querySelector(`.unit-card[data-unit="${unitId}"]`);
+            if (unitCard) {
+                unitCard.remove();
+                delete galleries[unitId];
+                saveUnitsToStorage(unitId, null);
+                closeDeleteUnitModal();
+                alert('تم حذف اليونيت بنجاح!');
+            } else {
+                alert('خطأ: اليونيت غير موجود.');
+                closeDeleteUnitModal();
+            }
+        });
+
+        // Initialize default units and load units from storage
+        initializeDefaultUnits();
+        loadUnitsFromStorage();
+
+        // Keyboard navigation for accessibility
+        document.querySelectorAll('.gallery-arrow').forEach(arrow => {
+            arrow.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    arrow.click();
+                }
+            });
+        });
+
+        // Add arrow key navigation for galleries
+        document.querySelectorAll('.image-gallery').forEach(gallery => {
+            gallery.addEventListener('keydown', (e) => {
+                const unit = gallery.dataset.unit;
+                if (e.key === 'ArrowRight') {
+                    changeImage(unit, 1);
+                } else if (e.key === 'ArrowLeft') {
+                    changeImage(unit, -1);
+                }
+            });
+            gallery.setAttribute('tabindex', '0');
+        });
+    </script>
+</body>
+</html>

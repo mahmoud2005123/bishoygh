@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مارينا - بيشوي غطاس | Beshoy Ghattas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cb4dcc31-041e-456c-96f3-1f281f43f47c.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 8rem 1rem;
+            text-align: center;
+        }
+
+        .image-gallery {
+            position: relative;
+            overflow: hidden;
+            height: 280px;
+            background: #f8fafc;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .gallery-image.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .gallery-image:not(.active) {
+            opacity: 0;
+            transform: scale(1.05);
+        }
+
+        .gallery-nav {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 10;
+        }
+
+        .gallery-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .gallery-dot.active {
+            background: #3b82f6;
+            transform: scale(1.3);
+        }
+
+        .gallery-dot:hover {
+            background: #60a5fa;
+        }
+
+        .gallery-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            font-size: 1.5rem;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background 0.3s ease, transform 0.2s ease;
+            user-select: none;
+            z-index: 10;
+        }
+
+        .gallery-arrow:hover {
+            background: rgba(0, 0, 0, 0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .gallery-arrow.prev {
+            left: 1rem;
+        }
+
+        .gallery-arrow.next {
+            right: 1rem;
+        }
+
+        .image-counter {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            z-index: 10;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), transparent);
+            z-index: 5;
+        }
+
+        .unit-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+            border-color: #3b82f6;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 480px;
+            width: 90%;
+            position: relative;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #374151;
+            transition: color 0.2s ease;
+        }
+
+        .close-modal:hover {
+            color: #ef4444;
+        }
+
+        .feature-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #1e40af;
+            flex-shrink: 0;
+        }
+
+        .amenity-badge {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin: 2px;
+        }
+
+        input, textarea {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 6rem 1rem;
+            }
+
+            .image-gallery {
+                height: 200px;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-section p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-sm shadow-lg fixed w-full z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="beshoy.html" class="text-blue-600 hover:text-blue-800 font-bold text-lg transition-colors duration-200">
+                    ← العودة للصفحة الرئيسية
+                </a>
+                <h1 class="text-2xl font-bold text-gray-800">مارينا</h1>
+                <div class="text-sm text-gray-600">بيشوي غطاس - مالك ووكيل عقاري</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container mx-auto px-4">
+            <h1 class="text-5xl font-bold mb-6 leading-tight">مارينا</h1>
+            <p class="text-xl mb-8 max-w-3xl mx-auto leading-relaxed">
+                وحدات سكنية فريدة تطل مباشرة على المارينا مع إطلالات بانورامية خلابة
+            </p>
+            <div class="flex flex-wrap justify-center gap-6 text-lg">
+                <div class="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full">
+                    <span class="font-bold">12</span> وحدة متاحة
+                </div>
+                <div class="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full">
+                    <span class="font-bold">120-200</span> م² المساحة
+                </div>
+                <div class="bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full">
+                    <span class="font-bold">2-3</span> غرف نوم
+                </div>
+            </div>
+            <button class="action-btn text-white px-8 py-3 rounded-lg mt-8 font-bold text-lg" onclick="openAddUnitModal()">
+                إضافة يونيت جديد
+            </button>
+        </div>
+    </section>
+
+    <!-- Units Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">الوحدات المتاحة</h2>
+            <div id="unitsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Units will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">المرافق والخدمات</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">أمن 24/7</h3>
+                    <p class="text-gray-600">حماية شاملة على مدار الساعة</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">مرسى اليخوت</h3>
+                    <p class="text-gray-600">مراسي خاصة لليخوت الفاخرة</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">مصاعد فاخرة</h3>
+                    <p class="text-gray-600">مصاعد خاصة للوحدات الفاخرة</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-2">مواقف سيارات</h3>
+                    <p class="text-gray-600">مواقف خاصة ومؤمنة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-8 text-gray-800">تواصل معنا</h2>
+            <p class="text-gray-600 mb-8 max-w-2xl mx-auto">
+                للحصول على معلومات مفصلة عن أي وحدة أو لترتيب زيارة، لا تتردد في التواصل معنا
+            </p>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="#" class="bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-lg font-bold transition flex items-center">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d7e73bec-f253-4c38-b7a8-7b79b3baf6d2.png" 
+                         alt="واتساب" class="w-6 h-6 ml-2">
+                    واتساب
+                </a>
+                <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-bold transition flex items-center">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9d2c6e8b-e1e0-4e8d-8a86-ef09db4fe7c7.png" 
+                         alt="لينكدإن" class="w-6 h-6 ml-2">
+                    لينكدإن
+                </a>
+                <a href="#" class="bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-lg font-bold transition flex items-center">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cbc01a5d-13ce-49f5-b2bd-843df25cc902.png" 
+                         alt="بريد إلكتروني" class="w-6 h-6 ml-2">
+                    بريد إلكتروني
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Unit Details -->
+    <div id="unitModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeUnitModal()">&times;</span>
+            <h2 id="modalTitle" class="text-2xl font-bold mb-6 text-gray-800">يونيت</h2>
+            <p class="text-gray-600 mb-6">يرجى ملء النموذج أدناه للحصول على معلومات مفصلة عن الوحدة.</p>
+            <form id="unitForm" class="space-y-4">
+                <input type="text" placeholder="الاسم" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <input type="email" placeholder="البريد الإلكتروني" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <input type="tel" placeholder="رقم الهاتف" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <textarea placeholder="رسالتك" class="w-full p-3 border rounded-lg text-gray-700" rows="4"></textarea>
+                <button type="submit" class="action-btn text-white px-6 py-3 rounded-lg w-full font-bold">
+                    إرسال الطلب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Adding New Unit -->
+    <div id="addUnitModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAddUnitModal()">&times;</span>
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">إضافة يونيت جديد</h2>
+            <form id="addUnitForm" class="space-y-4">
+                <input type="text" id="unitNumber" placeholder="رقم اليونيت (مثال: D4)" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <input type="number" id="unitArea" placeholder="المساحة (م²)" class="w-full p-3 border rounded-lg text-gray-700" required min="1">
+                <input type="number" id="unitBedrooms" placeholder="عدد غرف النوم" class="w-full p-3 border rounded-lg text-gray-700" required min="1">
+                <textarea id="unitDescription" placeholder="وصف اليونيت" class="w-full p-3 border rounded-lg text-gray-700" rows="4" required></textarea>
+                <input type="text" id="unitFeatures" placeholder="المميزات (مفصولة بفواصل)" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <input type="text" id="unitAmenities" placeholder="المرافق (مفصولة بفواصل)" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <input type="text" id="unitPrice" placeholder="السعر (مثال: $500,000)" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <select id="unitStatus" class="w-full p-3 border rounded-lg text-gray-700" required>
+                    <option value="متاح">متاح</option>
+                    <option value="محجوز">محجوز</option>
+                </select>
+                <input type="file" id="unitImages" accept="image/*" multiple class="w-full p-3 border rounded-lg text-gray-700" required>
+                <p class="text-sm text-gray-600">يمكنك رفع حتى 20 صورة</p>
+                <input type="password" id="unitPassword" placeholder="كلمة المرور" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <button type="submit" class="action-btn text-white px-6 py-3 rounded-lg w-full font-bold">
+                    إضافة اليونيت
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Deleting Unit -->
+    <div id="deleteUnitModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeDeleteUnitModal()">&times;</span>
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">حذف يونيت</h2>
+            <p class="text-gray-600 mb-6">أدخل كلمة المرور لتأكيد حذف اليونيت.</p>
+            <form id="deleteUnitForm" class="space-y-4">
+                <input type="password" id="deleteUnitPassword" placeholder="كلمة المرور" class="w-full p-3 border rounded-lg text-gray-700" required>
+                <input type="hidden" id="deleteUnitId">
+                <button type="submit" class="delete-btn text-white px-6 py-3 rounded-lg w-full font-bold">
+                    تأكيد الحذف
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2025 بيشوي غطاس - Beshoy Ghattas | مالك ووكيل عقاري. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script>
+        let unitCounter = 3;
+        let galleries = {};
+
+        // Default units to initialize in localStorage if not present
+        const defaultUnits = {
+            unit1: {
+                number: 'A1',
+                description: 'وحدة بمساحة 150 م²، 2 غرف نوم، إطلالة مميزة',
+                features: ['2 غرف نوم مع حمامات', 'مطبخ مفتوح مجهز', 'شرفة 25 م²'],
+                amenities: ['مصعد', 'موقف سيارات', 'أمن 24/7'],
+                price: '$650,000',
+                status: 'متاح',
+                images: [
+                    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2053&q=80',
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2053&q=80',
+                    'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2053&q=80'
+                ]
+            },
+            unit2: {
+                number: 'B2',
+                description: 'وحدة بمساحة 170 م²، 2 غرف نوم، مع مرسى لليخت',
+                features: ['2 غرف نوم رئيسية', 'مطبخ مع جزيرة طعام', 'مرسى لليخت الخاص'],
+                amenities: ['مصعد خاص', 'موقف سيارات', 'أمن 24/7', 'مرسى يخت'],
+                price: '$780,000',
+                status: 'محجوز',
+                images: [
+                    'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2053&q=80',
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2053&q=80',
+                    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2053&q=80'
+                ]
+            },
+            unit3: {
+                number: 'C3 - بنتهاوس',
+                description: 'بنتهاوس بمساحة 250 م²، 3 غرف نوم، حمام سباحة خاص',
+                features: ['3 غرف نوم مع حمامات خاصة', 'مطبخ فاخر مع جزيرة', 'شرفة 60 م² مع حمام سباحة'],
+                amenities: ['مصعد خاص', 'موقف سيارات', 'أمن 24/7', 'حمام سباحة', 'مرسى يخت'],
+                price: '$1,200,000',
+                status: 'متاح',
+                images: [
+                    'https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2053&q=80',
+                    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2053&q=80',
+                    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2053&q=80'
+                ]
+            }
+        };
+
+        // Initialize localStorage with default units if empty
+        function initializeLocalStorage() {
+            let storedUnits = JSON.parse(localStorage.getItem('units') || '{}');
+            if (Object.keys(storedUnits).length === 0) {
+                storedUnits = { ...defaultUnits };
+                localStorage.setItem('units', JSON.stringify(storedUnits));
+            }
+            return storedUnits;
+        }
+
+        // Load units from localStorage
+        function loadUnitsFromStorage() {
+            const storedUnits = initializeLocalStorage();
+            const unitsContainer = document.getElementById('unitsContainer');
+            unitsContainer.innerHTML = ''; // Clear default HTML units
+            galleries = {};
+            unitCounter = 3;
+
+            Object.keys(storedUnits).forEach(unitId => {
+                const unit = storedUnits[unitId];
+                unitCounter = Math.max(unitCounter, parseInt(unitId.replace('unit', '')) || 0);
+                galleries[unitId] = { current: 0, total: unit.images.length };
+                const unitCard = createUnitCard(unitId, unit);
+                unitsContainer.appendChild(unitCard);
+                initializeGalleryNav(unitId, unit.images.length);
+                updateGallery(unitId);
+            });
+        }
+
+        function createUnitCard(unitId, unit) {
+            const unitCard = document.createElement('div');
+            unitCard.classList.add('unit-card');
+            unitCard.setAttribute('data-unit', unitId);
+            unitCard.innerHTML = `
+                <div class="relative image-gallery" data-unit="${unitId}">
+                    <div class="image-counter">1/${unit.images.length}</div>
+                    <div class="status-badge bg-${unit.status === 'متاح' ? 'green' : 'yellow'}-500 text-white absolute top-4 left-4">${unit.status}</div>
+                    <div class="price-tag absolute top-4 right-4">${unit.price}</div>
+                    <div class="gallery-overlay"></div>
+                    ${unit.images.map((url, index) => `
+                        <img src="${url}" alt="صورة ${index + 1} - يونيت ${unit.number}" class="gallery-image ${index === 0 ? 'active' : ''}" onerror="this.src='https://via.placeholder.com/400x200/3b82f6/ffffff?text=صورة+${index + 1}'">
+                    `).join('')}
+                    <button class="gallery-arrow prev" onclick="changeImage('${unitId}', -1)" aria-label="الصورة السابقة">‹</button>
+                    <button class="gallery-arrow next" onclick="changeImage('${unitId}', 1)" aria-label="الصورة التالية">›</button>
+                    <div class="gallery-nav"></div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">يونيت ${unit.number}</h3>
+                    <p class="text-gray-600 mb-4">${unit.description}</p>
+                    <div class="space-y-2 mb-4">
+                        ${unit.features.map(feature => `
+                            <div class="flex items-center">
+                                <svg class="feature-icon ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span>${feature}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="flex flex-wrap mb-4">
+                        ${unit.amenities.map(amenity => `
+                            <span class="amenity-badge">${amenity}</span>
+                        `).join('')}
+                    </div>
+                    <div class="flex gap-4">
+                        <button class="action-btn text-white px-6 py-3 rounded-lg flex-1 font-bold" onclick="openUnitModal('${unitId}')">
+                            طلب معلومات مفصلة
+                        </button>
+                        <button class="delete-btn text-white px-6 py-3 rounded-lg flex-1 font-bold" onclick="openDeleteUnitModal('${unitId}')">
+                            حذف اليونيت
+                        </button>
+                    </div>
+                </div>
+            `;
+            return unitCard;
+        }
+
+        function updateGallery(unit) {
+            const gallery = document.querySelector(`.image-gallery[data-unit="${unit}"]`);
+            if (!gallery || !galleries[unit]) return;
+
+            const images = gallery.querySelectorAll('.gallery-image');
+            const dots = gallery.querySelectorAll('.gallery-dot');
+            const counter = gallery.querySelector('.image-counter');
+
+            images.forEach((img, index) => {
+                img.classList.toggle('active', index === galleries[unit].current);
+            });
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === galleries[unit].current);
+            });
+
+            counter.textContent = `${galleries[unit].current + 1}/${galleries[unit].total}`;
+        }
+
+        function changeImage(unit, direction) {
+            if (!galleries[unit]) return;
+            galleries[unit].current = (galleries[unit].current + direction + galleries[unit].total) % galleries[unit].total;
+            updateGallery(unit);
+        }
+
+        function goToImage(unit, index) {
+            if (!galleries[unit] || index < 0 || index >= galleries[unit].total) return;
+            galleries[unit].current = index;
+            updateGallery(unit);
+        }
+
+        function initializeGalleryNav(unit, totalImages) {
+            const gallery = document.querySelector(`.image-gallery[data-unit="${unit}"] .gallery-nav`);
+            if (!gallery) return;
+            gallery.innerHTML = '';
+            for (let i = 0; i < totalImages; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('gallery-dot');
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToImage(unit, i));
+                dot.setAttribute('aria-label', `الصورة ${i + 1}`);
+                gallery.appendChild(dot);
+            }
+        }
+
+        function openUnitModal(unit) {
+            const modal = document.getElementById('unitModal');
+            const title = document.getElementById('modalTitle');
+            const storedUnits = JSON.parse(localStorage.getItem('units') || '{}');
+            const unitNumber = storedUnits[unit]?.number || unit.replace('unit', '');
+            title.textContent = `يونيت ${unitNumber}`;
+            modal.style.display = 'flex';
+            modal.querySelector('input').focus();
+        }
+
+        function closeUnitModal() {
+            document.getElementById('unitModal').style.display = 'none';
+        }
+
+        function openAddUnitModal() {
+            document.getElementById('addUnitForm').reset();
+            document.getElementById('addUnitModal').style.display = 'flex';
+            document.getElementById('unitNumber').focus();
+        }
+
+        function closeAddUnitModal() {
+            document.getElementById('addUnitModal').style.display = 'none';
+        }
+
+        function openDeleteUnitModal(unit) {
+            document.getElementById('deleteUnitId').value = unit;
+            document.getElementById('deleteUnitForm').reset();
+            document.getElementById('deleteUnitModal').style.display = 'flex';
+            document.getElementById('deleteUnitPassword').focus();
+        }
+
+        function closeDeleteUnitModal() {
+            document.getElementById('deleteUnitModal').style.display = 'none';
+        }
+
+        document.getElementById('addUnitForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('unitPassword').value;
+            if (password !== '2210') {
+                alert('كلمة المرور غير صحيحة. يرجى إدخال كلمة المرور الصحيحة.');
+                return;
+            }
+
+            const unitNumber = document.getElementById('unitNumber').value;
+            const unitArea = document.getElementById('unitArea').value;
+            const unitBedrooms = document.getElementById('unitBedrooms').value;
+            const unitDescription = document.getElementById('unitDescription').value;
+            const unitFeatures = document.getElementById('unitFeatures').value.split(',').map(f => f.trim()).filter(f => f);
+            const unitAmenities = document.getElementById('unitAmenities').value.split(',').map(a => a.trim()).filter(a => a);
+            const unitPrice = document.getElementById('unitPrice').value;
+            const unitStatus = document.getElementById('unitStatus').value;
+            const unitImages = document.getElementById('unitImages').files;
+
+            // Check for duplicate unit number
+            const storedUnits = JSON.parse(localStorage.getItem('units') || '{}');
+            if (Object.values(storedUnits).some(unit => unit.number === unitNumber)) {
+                alert('رقم اليونيت موجود بالفعل. يرجى اختيار رقم آخر.');
+                return;
+            }
+
+            if (unitImages.length > 20) {
+                alert('يرجى رفع 20 صورة كحد أقصى.');
+                return;
+            }
+
+            if (unitImages.length === 0) {
+                alert('يرجى رفع صورة واحدة على الأقل.');
+                return;
+            }
+
+            const imagePromises = Array.from(unitImages).slice(0, 20).map(file => {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            });
+
+            Promise.all(imagePromises).then(imageDataUrls => {
+                unitCounter++;
+                const unitId = `unit${unitCounter}`;
+                galleries[unitId] = { current: 0, total: imageDataUrls.length };
+
+                const unit = {
+                    number: unitNumber,
+                    description: unitDescription,
+                    features: unitFeatures,
+                    amenities: unitAmenities,
+                    price: unitPrice,
+                    status: unitStatus,
+                    images: imageDataUrls
+                };
+
+                const unitsContainer = document.getElementById('unitsContainer');
+                const unitCard = createUnitCard(unitId, unit);
+                unitsContainer.appendChild(unitCard);
+
+                // Save to localStorage
+                storedUnits[unitId] = unit;
+                localStorage.setItem('units', JSON.stringify(storedUnits));
+
+                initializeGalleryNav(unitId, imageDataUrls.length);
+                updateGallery(unitId);
+                closeAddUnitModal();
+                alert('تم إضافة اليونيت بنجاح!');
+            }).catch(error => {
+                console.error('Error reading images:', error);
+                alert('حدث خطأ أثناء رفع الصور. يرجى المحاولة مرة أخرى.');
+            });
+        });
+
+        document.getElementById('unitForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('تم إرسال النموذج بنجاح!');
+            closeUnitModal();
+        });
+
+        document.getElementById('deleteUnitForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('deleteUnitPassword').value;
+            if (password !== '2210') {
+                alert('كلمة المرور غير صحيحة. يرجى إدخال كلمة المرور الصحيحة.');
+                return;
+            }
+
+            const unitId = document.getElementById('deleteUnitId').value;
+            const unitCard = document.querySelector(`.unit-card[data-unit="${unitId}"]`);
+            if (unitCard) {
+                unitCard.remove();
+                delete galleries[unitId];
+                const storedUnits = JSON.parse(localStorage.getItem('units') || '{}');
+                delete storedUnits[unitId];
+                localStorage.setItem('units', JSON.stringify(storedUnits));
+                closeDeleteUnitModal();
+                alert('تم حذف اليونيت بنجاح!');
+            } else {
+                alert('خطأ: اليونيت غير موجود.');
+                closeDeleteUnitModal();
+            }
+        });
+
+        // Initialize galleries and load units
+        loadUnitsFromStorage();
+
+        // Keyboard navigation for accessibility
+        document.querySelectorAll('.gallery-arrow').forEach(arrow => {
+            arrow.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    arrow.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
